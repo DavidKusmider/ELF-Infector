@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ELF Observatory • Midnight Hex</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="inspect.js"></script>
+</head>
+<body>
+<header>
+  <b><span>◈</span> ELF Observatory</b>
+  <nav aria-label="Main"><a href="#inspector">Inspector</a><button data-open="learn">Learn</button><button data-open="reference">Reference</button></nav>
+  <div class="tools"><small>● Read only</small><button id="theme" aria-label="Switch to light theme">☼</button></div>
+</header>
+<main id="inspector">
+  <section>
+    <div>
+      <small>01 &nbsp;/&nbsp; Binary inspector</small>
+      <h1>Inside the<br><span>executable.</span></h1>
+      <p>Inspect Linux binaries without running them.<br>Files stay on your device.</p>
+      <div class="actions">
+        <input type="file" hidden id="file">
+        <button id="open">↑ &nbsp; Open ELF file</button><button id="sample">Try sample ↗</button>
+      </div>
+    </div>
+    <svg viewBox="0 0 480 320" role="img" aria-label="Conceptual layers: ELF header, code, constants and data">
+      <defs>
+        <g id="layer"><path d="M-155 0L0 -72 155 0 0 72Z"/><path class="tint" d="M-155 0L0 -72 155 0 0 72Z"/><path d="M155 0h28l14 -14h51"/></g>
+        <pattern id="tiles" width="42" height="42" patternUnits="userSpaceOnUse">
+          <path fill="currentColor" opacity=".85" d="M0 0h10v10H0ZM14 28h10v10H14Z"/>
+          <path fill="currentColor" opacity=".38" d="M14 0h10v10H14ZM28 14h10v10H28ZM0 28h10v10H0Z"/>
+          <path fill="currentColor" opacity=".6" d="M0 14h10v10H0ZM28 28h10v10H28Z"/>
+        </pattern>
+      </defs>
+      <g transform="translate(210 216)"><use href="#layer"/><text x="197" y="-21">DATA</text></g>
+      <g transform="translate(210 175)"><use href="#layer"/><text x="197" y="-21">CONST</text></g>
+      <g transform="translate(210 134)"><use href="#layer"/><text x="197" y="-21">CODE</text></g>
+      <g transform="translate(210 93)"><use href="#layer"/><text x="197" y="-21">ELF</text>
+        <rect transform="matrix(.87 .4 -.87 .4 0 0)" x="-84" y="-84" width="168" height="168" fill="url(#tiles)"/>
+      </g>
+    </svg>
+  </section>
+  <article aria-live="polite" aria-label="Header summary">
+    <div class="row"><b>▤ &nbsp; <output id="name">/usr/bin/ls</output></b><small id="size">Sample · 158,632 B</small></div>
+    <p id="message" hidden></p>
+    <dl id="facts">
+      <div><dt>Format</dt><dd>ELF64</dd></div><div><dt>Machine</dt><dd>x86-64</dd></div>
+      <div><dt>Byte order</dt><dd>Little-endian</dd></div><div><dt>Program headers</dt><dd id="count">14</dd></div>
+    </dl>
+  </article>
+</main>
+<footer><span>ELF Observatory &nbsp; / &nbsp; Lab</span><span>Local only &nbsp; + &nbsp; No uploads</span></footer>
+<dialog id="learn" aria-labelledby="lesson"><h2 id="lesson">Inside an ELF file</h2>
+  <p>ELF is a format Linux uses for executables, shared libraries and object files. The header identifies the format and processor. Program headers describe how to load parts of the file into memory.</p>
+  <p>The illustration groups code, constants and data by purpose. It is not a map of your file. This header check cannot tell you whether a file is safe to run.</p>
+  <form method="dialog"><button>Close</button></form></dialog>
+<dialog id="reference" aria-labelledby="guide"><h2 id="guide">Header reference</h2>
+  <p>ELF64 uses 64-bit addresses. x86-64 is the processor family. Little-endian means the least significant byte comes first.</p>
+  <p>This inspector reads only the first 64 bytes. It checks that the declared program header table fits in the file. Extended header counts and other architectures are not supported.</p>
+  <form method="dialog"><button>Close</button></form></dialog>
+</body></html>

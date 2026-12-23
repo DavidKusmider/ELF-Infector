@@ -1,4 +1,4 @@
-"""Run with python3 tests/inspect.py from the repository root."""
+"""Run with python3 tests/native.py from the repository root."""
 import os
 import subprocess as sp
 import tempfile
