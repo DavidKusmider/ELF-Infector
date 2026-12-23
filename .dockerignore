@@ -1,0 +1,11 @@
+**
+!deploy/
+deploy/**
+!deploy/nginx.conf
+!web/
+web/**
+!web/index.html
+!web/theme.css
+!web/inspect.js
+!web/inter.woff2
+!web/OFL.txt
